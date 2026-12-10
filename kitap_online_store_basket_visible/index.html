@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14251f">
+  <title>Kitap — кітап дүкені</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">K</span><span>KITAP<span class="brand-dot">.</span></span></a>
+    <nav><a href="#catalog">Каталог</a><a href="#about">Біз туралы</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn cart-trigger" id="cartOpen" aria-label="Себет">♧ <span>Себет</span><b id="cartCount">0</b></button>
+      <button class="login-btn" id="authOpen">Кіру</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> ОҚУҒА ЖАҢА КӨЗҚАРАС</span>
+        <h1>Әр кітап —<br><em>жаңа әлем.</em></h1>
+        <p>Өзіңе шабыт сыйлайтын оқиғаларды тап. Сүйікті кітабыңды таңда да, оқуға кіріс.</p>
+        <a class="primary-btn" href="#catalog">Кітаптарды қарау <span>↗</span></a>
+        <div class="hero-note"><span class="note-stars">★★★★★</span><span>Оқырмандар таңдауы</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-orbit"></div>
+        <img class="hero-book" src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=900&q=85" alt="Кітаптар топтамасы">
+        <div class="floating-tag"><span>✦</span> Ойыңды кеңейт</div>
+        <div class="hero-caption">READ MORE<br><b>LIVE MORE.</b></div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><span class="eyebrow">БІЗДІҢ ТОПТАМА</span><h2>Таңдаулы кітаптар</h2></div>
+        <p>Жақсы кітап — ең жақсы серік.</p>
+      </div>
+      <section class="visible-basket" aria-label="Себет">
+        <div class="visible-basket-head">
+          <div><span class="eyebrow">ТАҢДАҒАН КІТАПТАР</span><h3>Сіздің себетіңіз <span id="inlineCartCount">0</span></h3></div>
+          <strong id="inlineSubtotal">0 ₸</strong>
+        </div>
+        <div id="inlineCartItems" class="inline-cart-items"><p>Себет әзірге бос. Кітапты «+» батырмасымен қосыңыз.</p></div>
+      </section>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="q" type="search" placeholder="Кітап немесе автор іздеу..."></label>
+        <select id="filter" aria-label="Санат бойынша сүзу">
+          <option value="">Барлық санат</option><option>Фантастика</option><option>Детектив</option><option>Тарих</option><option>Ғылым</option><option>Шытырман</option>
+        </select>
+        <select id="sort" aria-label="Сұрыптау"><option value="popular">Ұсынылған</option><option value="low">Бағасы: арзаннан</option><option value="high">Бағасы: қымбаттан</option></select>
+      </div>
+      <div id="books" class="book-grid"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-symbol">“</div>
+      <div><span class="eyebrow">KITAP ТУРАЛЫ</span><h2>Кітапқа жақын,<br><em>арманға бір қадам.</em></h2></div>
+      <p>Kitap — өзіңізге лайық кітапты оңай табуға арналған шағын онлайн дүкен. Каталогтан таңдаңыз, себетке қосыңыз және тапсырысты рәсімдеңіз.</p>
+    </section>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">K</span><span>KITAP<span class="brand-dot">.</span></span></a><span>© 2026 KITAP. Барлық құқық қорғалған.</span><a href="#catalog">Каталогқа оралу ↑</a></footer>
+  </main>
+
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Себет">
+    <div class="drawer-head"><div><span class="eyebrow">СІЗДІҢ ТАҢДАУЫҢЫЗ</span><h2>Себет <span id="drawerCount">(0)</span></h2></div><button class="close-btn" id="cartClose" aria-label="Жабу">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-bottom">
+      <div class="subtotal"><span>Жалпы сомасы</span><strong id="subtotal">0 ₸</strong></div>
+      <button class="primary-btn checkout-btn" id="checkoutOpen">Тапсырысты рәсімдеу <span>→</span></button>
+      <p class="secure-note">Тапсырыс төлемі демо режимде көрсетіледі.</p>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal" id="checkoutModal">
+      <button class="close-btn modal-close" data-close>×</button>
+      <span class="eyebrow">СОҢҒЫ ҚАДАМ</span><h2>Тапсырысты рәсімдеу</h2>
+      <p class="modal-intro">Жеткізу мәліметтерін толтырыңыз.</p>
+      <form id="checkoutForm">
+        <label>Аты-жөніңіз<input name="name" required placeholder="Аты-жөніңіз"></label>
+        <label>Телефон нөмірі<input name="phone" required type="tel" placeholder="+7 700 000 00 00"></label>
+        <label>Жеткізу мекенжайы<input name="address" required placeholder="Қала, көше, үй"></label>
+        <div class="payment-choice"><span>Төлем тәсілі</span><label><input type="radio" name="payment" value="Картамен төлеу (демо)" checked> Банк картасы (демо)</label><label><input type="radio" name="payment" value="Жеткізгенде төлеу"> Жеткізгенде төлеу</label></div>
+        <div class="modal-total"><span>Төлеу сомасы</span><strong id="checkoutTotal">0 ₸</strong></div>
+        <button class="primary-btn full-btn" type="submit">Тапсырысты растау <span>→</span></button>
+      </form>
+      <p class="secure-note">Бұл оқу жобасы: нақты банк төлемі жүргізілмейді.</p>
+    </section>
+    <section class="modal success-modal" id="successModal" hidden>
+      <div class="success-icon">✓</div><span class="eyebrow">ТАПСЫРЫС ҚАБЫЛДАНДЫ</span><h2>Рақмет!</h2><p id="successText">Тапсырысыңыз сәтті рәсімделді.</p><button class="primary-btn full-btn" id="successClose">Жалғастыру</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
